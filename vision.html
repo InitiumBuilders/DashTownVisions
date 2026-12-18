@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>The Shared Vision · Dash.Town</title>
+<meta name="description" content="The Dash.Town vision: a town that grows like a tree, one ring for every month the Dash DAO has paid for work since 2015. Read it, hear August read it, and see where it could go.">
+<meta name="theme-color" content="#050b20">
+<meta name="color-scheme" content="dark">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="canonical" href="https://www.dash.town/vision">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dash.Town">
+<meta property="og:title" content="The Shared Vision · Dash.Town">
+<meta property="og:description" content="A town that grows like a tree: 2,138 treasury payouts since 2015, one ring for every month. Read the vision, or hear it in August's voice.">
+<meta property="og:url" content="https://www.dash.town/vision">
+<meta property="og:image" content="https://www.dash.town/og-vision.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Dash treasury drawn as the cross-section of a tree: 136 rings from 2015 at the centre to November 2026 at the edge, with a point of light for every payout.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="kit/fonts/sora-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/dava-dark.css">
+<link rel="stylesheet" href="css/read.css">
+<link rel="stylesheet" href="css/vision.css">
+</head>
+<body class="sv">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="dtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8effc"/><stop offset=".55" stop-color="#9cc3ef"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+    <linearGradient id="dtb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fdc26f"/><stop offset="1" stop-color="#fdc26f" stop-opacity="0"/></linearGradient>
+  </defs>
+  <symbol id="mark" viewBox="0 0 34 34">
+    <g fill="none" stroke="url(#dtg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 28h24"/><path d="M6.5 28v-9a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v9"/><path d="M22.5 28V13.5A1.5 1.5 0 0 1 24 12h2a1.5 1.5 0 0 1 1.5 1.5V28"/><path d="M12.5 28v-3a4.5 4.5 0 0 1 9 0v3"/>
+    </g>
+    <path d="M17 13.5V5" fill="none" stroke="url(#dtb)" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="15.6" r="1.8" fill="#fdc26f"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.5 5.6v12.8a.9.9 0 0 0 1.37.77l10.1-6.4a.9.9 0 0 0 0-1.54l-10.1-6.4a.9.9 0 0 0-1.37.77z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6.5" y="5" width="4" height="14" rx="1.2"/><rect fill="currentColor" x="13.5" y="5" width="4" height="14" rx="1.2"/></symbol>
+</svg>
+
+<a class="sv-skip" href="#content">Skip to the vision</a>
+
+<main class="dd-main sv-page" id="top">
+  <nav class="dd-nav" aria-label="Main">
+    <a class="dd-brand" href="/" aria-label="Dash.Town, home"><svg aria-hidden="true"><use href="#mark"/></svg>Dash.Town</a>
+    <div class="dd-nav-links"><a href="/#town">The town</a><a href="/#townhall">The Townhall</a><a href="/vision" aria-current="page">The Shared Vision</a></div>
+    <a class="dd-btn dd-btn-outline dd-btn-sm" href="#listen">Listen</a>
+  </nav>
+
+  <!-- ═══ HERO: the sacred object is the tree; the instrument is the ring reading -->
+  <header class="sv-hero" id="content">
+    <div class="sv-hero-copy">
+      <p class="sv-eyebrow">The Shared Vision · December 2026</p>
+      <h1 class="sv-title">A town that grows like a tree</h1>
+      <div class="sv-poem">
+        <p>One ring for every month the DAO has paid for work, since 2015.</p>
+        <p>A house for every masternode. A building for every promise, kept or still waiting.</p>
+        <p>The square stays empty until the town decides what to raise in it.</p>
+        <p>Walk in, and you can read what the DAO has done, and what your vote can still do.</p>
+      </div>
+      <div class="sv-hero-act">
+        <a class="dd-btn dd-btn-primary" href="#listen"><svg aria-hidden="true"><use href="#i-play"/></svg>Hear August read it · 20 min</a>
+        <a class="dd-btn dd-btn-glass dd-blur" href="#why">Read the vision</a>
+      </div>
+    </div>
+    <figure class="sv-tree" id="tree" data-rung="M6">
+      <canvas id="treeCv" role="img" aria-label="The Dash treasury drawn as the cross-section of a tree. 136 rings run from September 2015 at the centre to November 2026 at the edge. Each ring's width is the DASH that month paid out, and each payout is a point of light on its ring: lit amber when a proposal name is known, hollow when it is not. December 2015 is an empty ring because nothing was paid that month."></canvas>
+      <div class="sv-ring-read" id="ringRead" aria-live="polite">
+        <span class="sv-mono">Ring · <b id="rrN">all 136</b></span>
+        <span class="sv-ring-big" id="rrDash">811,741.30 DASH</span>
+        <span class="sv-mono" id="rrMeta">2,138 payouts · 554 addresses · Sep 2015 to Nov 2026</span>
+      </div>
+      <figcaption class="sv-cap">Every treasury payout from the chain, one ring per month. Point at a ring to read it. Amber points have a known proposal name (89.2% of payouts); hollow ones are still unnamed.</figcaption>
+    </figure>
+  </header>
+
+  <!-- ═══ LISTEN -->
+  <section class="sv-sec sv-listen" id="listen" aria-labelledby="listenTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">Listen</p>
+      <h2 class="dd-h2" id="listenTitle">The vision, read aloud</h2>
+    </div>
+    <div class="sv-players">
+      <div class="sv-player" data-player data-chapters="data/chapters.json">
+        <audio preload="metadata" src="audio/dashtown-vision-august.mp3"></audio>
+        <div class="sv-pl-top">
+          <button type="button" class="sv-pl-btn" data-play aria-label="Play August's reading"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <div class="sv-pl-id"><span class="sv-pl-who">August James</span><span class="sv-pl-what">reads the whole vision · 20 min</span></div>
+          <button type="button" class="sv-pl-rate" data-rate aria-label="Playback speed">1×</button>
+        </div>
+        <div class="sv-pl-bar"><input type="range" min="0" max="1000" value="0" step="1" data-seek aria-label="Position in August's reading"><div class="sv-pl-times"><span data-cur>0:00</span><span data-dur>20:17</span></div></div>
+        <ol class="sv-chapters" data-chlist aria-label="Chapters"></ol>
+      </div>
+      <div class="sv-player sv-player-davara" data-player>
+        <audio preload="metadata" src="audio/davara-wrapup.mp3"></audio>
+        <div class="sv-pl-top">
+          <button type="button" class="sv-pl-btn" data-play aria-label="Play Davara's wrap-up"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <div class="sv-pl-id"><span class="sv-pl-who">Davara</span><span class="sv-pl-what">the wrap-up: what it is, where it could go · 5 min</span></div>
+          <button type="button" class="sv-pl-rate" data-rate aria-label="Playback speed">1×</button>
+        </div>
+        <div class="sv-pl-bar"><input type="range" min="0" max="1000" value="0" step="1" data-seek aria-label="Position in Davara's wrap-up"><div class="sv-pl-times"><span data-cur>0:00</span><span data-dur>5:00</span></div></div>
+        <p class="sv-pl-note">Davara is the systems-thinking intelligence August builds with at Outlier Systems. Both voices are made with ElevenLabs; August's is his own voice, cloned with his consent.</p>
+      </div>
+    </div>
+    <p class="sv-fine"><a href="/the-shared-vision.md" download>Download the vision as text (Markdown)</a></p>
+  </section>
+
+  <!-- ═══ AUGUST'S WORDS: the sacred register, his line alone -->
+  <section class="sv-sec sv-words" aria-labelledby="wordsTitle">
+    <p class="dd-kicker" id="wordsTitle">In August's words · December 16, 2026</p>
+    <blockquote class="sv-quote">
+      <p>I'm kind of thinking, what about a tool for anybody that owns Dash to build a town, like a tiny town around their Dash that they own, and they can allocate it and build their own town, or like companies or projects, and physical buildings can represent their projects. And then people within the Dash community, once they add them as friends on Dash Evolution, can then put their place next to that person's place or join their town, etc. So like a digital town for Dash builders.</p>
+    </blockquote>
+    <p class="sv-fine">On a call, as the speech recognizer heard him. When the town began, December 8 and 9:</p>
+    <ul class="sv-quotes">
+      <li>“A whole digital town for the Dash DAO and also a whole Townhall experience.”</li>
+      <li>“Make the structure of the town symnonomis and structured and designed like the structure of the Dash DAO and the Dash protocol and token and Dash Evolution.”</li>
+      <li>“make this actually a useful governance tool here where people can build their own Dash town!!”</li>
+    </ul>
+    <p class="sv-fine">His brief for it: “a high leverage self-organization and governance tool for the Dash DAO”.</p>
+  </section>
+
+  <!-- ═══ WHY A TOWN: the meter, the seats -->
+  <section class="sv-sec sv-why" id="why" aria-labelledby="whyTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">Why a town</p>
+      <h2 class="dd-h2" id="whyTitle">Dash's meter is in the basement</h2>
+      <p class="dd-lead">Donella Meadows told of a suburb near Amsterdam where identical houses were built with the electricity meter either in the basement or in the front hall. The houses with the meter in the hall used 30 percent less. Nobody lectured anyone. The number just moved to where people could see it.</p>
+    </div>
+    <div class="sv-split">
+      <figure class="sv-seats" data-rung="M6">
+        <canvas id="seatsCv" role="img" aria-label="A Townhall of 3,180 seats, one for every vote on the Dash network. 326 seats are lit: the votes the median proposal had drawn on December 16, 2026. The other 2,854 are dark."></canvas>
+        <div class="sv-seats-read"><span class="sv-big-num">326</span><span class="sv-mono">of 3,180 seats lit</span></div>
+        <figcaption class="sv-cap">The Townhall on December 16, 2026: the votes the median proposal had drawn, out of every vote that exists. To pass, yes had to lead no by 318.</figcaption>
+      </figure>
+      <div class="sv-points">
+        <div class="sv-point">
+          <h3 class="dd-h3">Silence votes no</h3>
+          <p>A proposal passes only when its yes votes lead its no votes by a tenth of all the votes that exist: 318 in the December round. Of the 34 proposals on the ballot, 8 cleared the line. The other 26 asked for 10,233 DASH between them, and three were within 47 votes of it.</p>
+          <p>Had voting closed on December 16, 1,550 DASH of the month's 6,828 DASH budget would never have been minted, and that leftover would have covered all three.</p>
+        </div>
+        <div class="sv-point">
+          <h3 class="dd-h3">Dates cost money too</h3>
+          <p>Dash Core pays a proposal only while its payment window is open. One proposal set up for six monthly payments of 200 DASH has a window that closed on December 16, four days before the December superblock, so its December payment can't be made. On December 12, DashCentral still listed it as funded. Dash Core merged a fix for how its wallet sets these windows on November 17, 2026.</p>
+        </div>
+        <p class="sv-land">The town moves the meter into the front hall.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ THE TOWN IS THE DAO -->
+  <section class="sv-sec" id="dao" aria-labelledby="daoTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">The town is the DAO</p>
+      <h2 class="dd-h2" id="daoTitle">Every part of the town is a part of Dash</h2>
+      <p class="dd-lead">August asked for a town “designed like the structure of the Dash DAO and the Dash protocol and token and Dash Evolution”. One half already stands, counted from the chain on every visit. The vision adds the other.</p>
+    </div>
+    <div class="sv-halves">
+      <div class="sv-half">
+        <p class="sv-half-h"><span class="sv-tag live">Live since Dec 9, 2026</span>The network half</p>
+        <dl class="sv-map">
+          <div><dt>A house</dt><dd>a masternode: 1,000 DASH of collateral and one vote</dd></div>
+          <div><dt>A tower, four houses tall</dt><dd>an evonode: 4,000 DASH and four votes</dd></div>
+          <div><dt>The Townhall</dt><dd>this month's ballot: every proposal, the passing line, the budget and the cutoff</dd></div>
+          <div><dt>Treasury Square, kept empty</dt><dd>the treasury, created only when a superblock pays it; what no proposal claims is never minted</dd></div>
+          <div><dt>The high rail</dt><dd>Dash Platform: .dash names, identities, data contracts and tokens</dd></div>
+          <div><dt>The mine, the road, the streets</dt><dd>miners, the chain, and the payments in each new block</dd></div>
+        </dl>
+        <a class="sv-link" href="/#town">Walk the live town →</a>
+      </div>
+      <div class="sv-half">
+        <p class="sv-half-h"><span class="sv-tag next">The vision</span>The builders' half</p>
+        <dl class="sv-map">
+          <div><dt>Your place</dt><dd>your .dash name, at name.dash.town</dd></div>
+          <div><dt>A building site</dt><dd>a proposal on the ballot</dd></div>
+          <div><dt>Raising Day</dt><dd>the superblock, every 16,616 blocks (about 30 days)</dd></div>
+          <div><dt>A building</dt><dd>a funded proposal: one floor for each payment, one lit window for each delivery note its builder posts</dd></div>
+          <div><dt>The rings</dt><dd>every payout since 2015, one ring per month (135 so far)</dd></div>
+          <div><dt>Neighbours and towns</dt><dd>DashPay contacts who choose to settle side by side, and builders who bring one proposal together</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="sv-wood">
+      <p class="sv-wood-line">Wood does not rewrite its years, and neither does a chain.</p>
+      <p>A ring, once laid, stays as it was. The only thing that changes inside it is light: a building's windows light up as its builder posts what was delivered, and stay dark when nothing is posted. So the town answers two questions at a glance, from the street rather than from a spreadsheet. <b>What has this DAO grown? And what did it keep?</b></p>
+    </div>
+  </section>
+
+  <!-- ═══ THE SYSTEM: loops -->
+  <section class="sv-sec" id="system" aria-labelledby="sysTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">The town as a system</p>
+      <h2 class="dd-h2" id="sysTitle">Two loops build trust, one keeps it honest</h2>
+      <p class="dd-lead">The treasury holds nothing. What builds up over the years is softer: trust in each team, the work the money bought, and the attention owners can give each round. Those are what the town draws.</p>
+    </div>
+    <figure class="sv-loops" data-rung="M7">
+      <svg viewBox="0 0 1040 540" role="img" aria-labelledby="loopsDesc" class="sv-loop-svg" id="loopSvg">
+        <desc id="loopsDesc">A loop map with two reinforcing loops. R1, delivery and trust: a building site, a proposal, draws votes; Raising Day, the superblock, pays it and a building stays; its builder's delivery notes light its windows; owners see that light at the next vote, which carries trust into the next building site. R2, neighbours: lit buildings draw builders to settle near each other into towns, and a town brings one proposal with many hands back to the building site.</desc>
+        <defs>
+          <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#fdc26f"/></marker>
+          <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f18ac6"/></marker>
+        </defs>
+        <path class="e e-r1" d="M525 100 H 667" marker-end="url(#aw)"/>
+        <path class="e e-r1" d="M790 138 V 354" marker-end="url(#aw)"/>
+        <path class="e e-r1" d="M675 400 H 533" marker-end="url(#aw)"/>
+        <path class="e e-r1" d="M410 362 V 146" marker-end="url(#aw)"/>
+        <path class="e e-r2" d="M790 438 C 790 528, 130 528, 130 296" marker-end="url(#ap)"/>
+        <path class="e e-r2" d="M130 212 C 130 130, 190 100, 287 100" marker-end="url(#ap)"/>
+        <g class="n"><rect x="295" y="62" width="230" height="76" rx="16"/><text x="410" y="95">Building site</text><text class="s" x="410" y="120">a proposal</text></g>
+        <g class="n"><rect x="675" y="62" width="230" height="76" rx="16"/><text x="790" y="95">Raising Day</text><text class="s" x="790" y="120">the superblock pays</text></g>
+        <g class="n"><rect x="675" y="362" width="230" height="76" rx="16"/><text x="790" y="395">Lit windows</text><text class="s" x="790" y="420">delivery, seen by all</text></g>
+        <g class="n"><rect x="295" y="362" width="230" height="76" rx="16"/><text x="410" y="395">Next vote</text><text class="s" x="410" y="420">trust in the next ask</text></g>
+        <g class="n n-pink"><rect x="30" y="212" width="200" height="76" rx="16"/><text x="130" y="245">Towns</text><text class="s" x="130" y="270">builders together</text></g>
+        <text class="big amber" x="600" y="246">R1</text>
+        <text class="lbl amber" x="600" y="274">delivery and trust</text>
+        <text class="big pink" x="230" y="345">R2</text>
+        <text class="lbl pink" x="230" y="370">neighbours</text>
+        <text class="lbl ice" x="596" y="86">votes</text>
+        <text class="lbl ice" x="806" y="252" text-anchor="start">delivery notes</text>
+        <text class="lbl ice" x="604" y="380">seen at the vote</text>
+        <text class="lbl ice" x="600" y="478">neighbours settle near the light</text>
+        <text class="lbl ice" x="40" y="66" text-anchor="start">one proposal, many hands</text>
+      </svg>
+      <figcaption class="sv-cap">The arrows move only while the loop is on screen, and only as fast as one superblock every few seconds: a picture of the cycle, not of its speed.</figcaption>
+    </figure>
+    <div class="sv-loops-read">
+      <div class="sv-lr amber"><h3>R1 · Delivery and trust</h3><p>A team delivers and posts a note. Its building lights up, owners see the light when they vote, and the team's next ask passes more easily. This loop already runs on memory; the town lets everyone see it. It also runs backwards: a building whose notes stop stays dim, where anyone can see it before the next payment.</p></div>
+      <div class="sv-lr pink"><h3>R2 · Neighbours</h3><p>Builders who trust each other settle side by side. Teams with one goal can bring one proposal where they would have brought several, which asks less of owners' attention and pools the people who back them. Each town that forms gives the next builders an example to copy.</p></div>
+      <div class="sv-lr mint"><h3>B · The line and owners' attention</h3><p>Owners only have so much time each round, and a proposal they never get to stays short of the line. The meter shows each owner where their vote would change the result, so their time goes to the proposals it can move.</p></div>
+      <div class="sv-lr ice"><h3>The delays</h3><p>A proposal waits up to a month for its superblock, and the work comes months after the money. A building site keeps its scaffolding up through the whole wait, so the promise stays in view until it is kept.</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ WHERE TO PUSH: the ladder -->
+  <section class="sv-sec sv-push" id="push" aria-labelledby="pushTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">Where to push</p>
+      <h2 class="dd-h2" id="pushTitle">The town changes none of Dash's numbers</h2>
+      <p class="dd-lead">Donella Meadows ranked twelve places to intervene in a system, from 12, the numbers, the weakest, to 1, the strongest. The budget, the fee and the passing line belong to the protocol. Dash.Town works higher up.</p>
+    </div>
+    <ol class="sv-ladder">
+      <li style="--i:0"><span class="sv-rung">M2</span><b>The story</b><span>the DAO stops being a table of rows and becomes a place with a memory that people build in</span></li>
+      <li style="--i:1"><span class="sv-rung">M3</span><b>Goals</b><span>the town counts what got built and delivered</span></li>
+      <li style="--i:2"><span class="sv-rung">M4</span><b>Self-organization</b><span>builders form neighbourhoods and towns themselves, and nobody assigns them</span></li>
+      <li style="--i:3"><span class="sv-rung">M5</span><b>Rules</b><span>the town's own rules decide what makes a building grow, and holdings never do</span></li>
+      <li style="--i:4" class="here"><span class="sv-rung">M6</span><b>Information flows</b><span>each proposal's standing sits where owners and voters already look</span><em>The town starts here, the one rung we can reach in the January round.</em></li>
+      <li style="--i:5"><span class="sv-rung">M7</span><b>Reinforcing loops</b><span>delivery becomes a track record owners can see when they vote</span></li>
+    </ol>
+  </section>
+
+  <!-- ═══ THE MOVES -->
+  <section class="sv-sec" id="moves" aria-labelledby="movesTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">The moves, in order</p>
+      <h2 class="dd-h2" id="movesTitle">Now, next, later</h2>
+    </div>
+    <div class="sv-phases">
+      <article class="sv-phase now">
+        <p class="sv-phase-when"><span class="sv-tag live">Now</span>For the January round · voting closes around Jan 17, 2027</p>
+        <h3>The meter and the notice board</h3>
+        <ul>
+          <li><b>The meter</b> gives every live proposal one plain line: the votes it has drawn, how far it stands from the line, and whether the next superblock would pay it if voting closed now. When the answer is no, it says why: too few votes, no room in the budget, or a payment window that misses the superblock.</li>
+          <li><b>The notice board</b> on the Townhall door lists the next three Raising Days: when voting closes, the payment window a proposal needs, the passing line, the 1 DASH fee and the limits Dash Core checks. Nobody types anything into it, and it hands out nothing to paste.</li>
+          <li><b>A page and a share card for every proposal,</b> so its owner has something true to send to voters.</li>
+        </ul>
+      </article>
+      <article class="sv-phase">
+        <p class="sv-phase-when"><span class="sv-tag next">Next</span>The town remembers, and your place</p>
+        <h3>The rings, Raising Day, your place</h3>
+        <ul>
+          <li><b>The rings.</b> Every payout since 2015 goes up as a floor of the building it funded: 2,138 floors in 1,059 to 1,196 buildings, depending on how the unnamed payouts are grouped. Names cover 89.2% of payouts and 93.0% of the DASH; the rest stand marked unnamed until a source names them.</li>
+          <li><b>Raising Day.</b> Each superblock lays a new ring at its block, with a card for every building it funded.</li>
+          <li><b>Your place.</b> Every .dash name gets a place at name.dash.town. A builder claims a building by writing their .dash name on the page their proposal links to, and adds delivery notes there in their own words. Each note lights a window.</li>
+        </ul>
+      </article>
+      <article class="sv-phase">
+        <p class="sv-phase-when"><span class="sv-tag later">Later</span>Towns, the Dash Town AI, the town on Platform</p>
+        <h3>Neighbours, a voice, a town no server owns</h3>
+        <ul>
+          <li><b>Neighbours and towns:</b> two builders who are DashPay contacts, and who both say yes, can put their places side by side, and bring one proposal together.</li>
+          <li><b>The Dash Town AI:</b> first the Townhall's voice, answering only from the chain and showing its numbers; then, in August's words, it can “build a dream town for you based on the data you share or your digital world”, listing exactly what it read and keeping nothing unless you say so.</li>
+          <li><b>The town on Platform:</b> your place as a document you own on Dash Platform, so anyone could rebuild the town without our server.</li>
+          <li><b>Backing:</b> towns putting DASH behind each other's builds, from their own wallets. The town never holds money and never shows an address to copy.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══ MOVES AT EVERY SCALE -->
+  <section class="sv-sec sv-scale" id="scale" aria-labelledby="scaleTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">Moves at every scale</p>
+      <h2 class="dd-h2" id="scaleTitle">August's moves, from one person to the world</h2>
+      <p class="dd-lead">Each one doable by a person rather than a product.</p>
+    </div>
+    <div class="sv-scale-wrap">
+      <svg class="sv-scale-svg" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" class="c5"/><circle cx="200" cy="200" r="150" class="c4"/><circle cx="200" cy="200" r="110" class="c3"/><circle cx="200" cy="200" r="70" class="c2"/><circle cx="200" cy="200" r="30" class="c1"/>
+        <circle cx="200" cy="200" r="5" class="core"/>
+      </svg>
+      <ol class="sv-scale-list">
+        <li data-s="1"><span class="sv-mono">At the door · one person · this week</span><p>Sit with one proposal owner and walk them through their own building site: where it stands, what the line is, when their window closes. One person who sees their own meter is the first proof that the meter works.</p></li>
+        <li data-s="2"><span class="sv-mono">At the Townhall · one round · January</span><p>Post the meter in the January ballot thread before voting closes, for every proposal at once, ours shown exactly like anyone else's.</p></li>
+        <li data-s="3"><span class="sv-mono">On the street · a season</span><p>Light the first window that isn't ours: one team outside DashSupport.Team posts a delivery note, and its building lights up for every voter to see.</p></li>
+        <li data-s="4"><span class="sv-mono">For the town · a year</span><p>The first town of builders who chose each other, bringing their first proposal together. Nobody assigns it; the town only makes it easy.</p></li>
+        <li data-s="5"><span class="sv-mono">Beyond the town · the long game</span><p>Any treasury on a public chain could grow a town like this from its own blocks. Dash grew the first. That's a story worth telling the wider world, and a reason for builders to come to Dash first.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ THREE WAYS TO DRAW IT: all three drawn from the same chain record -->
+  <section class="sv-sec" id="draw" aria-labelledby="drawTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">Three ways to draw it</p>
+      <h2 class="dd-h2" id="drawTitle">The rules stay the same. The drawing can change.</h2>
+      <p class="dd-lead">All three below are drawn from the same 2,138 payouts. Open for August to choose or mix.</p>
+    </div>
+    <div class="sv-ways">
+      <figure class="sv-way"><canvas data-way="tree" role="img" aria-label="The Tree Town: the payouts as rings from the heartwood outward."></canvas><figcaption><b>The Tree Town</b> Rings from the heartwood outward, readable like a cut trunk.</figcaption></figure>
+      <figure class="sv-way"><canvas data-way="quarter" role="img" aria-label="The Artists' Quarter: the 19 proposals paid in November 2026 drawn as a street of facades, taller for larger payments. Their windows stay dark until a builder posts a delivery note."></canvas><figcaption><b>The Artists' Quarter</b> Every builder paints their own facade. Shown: the 19 buildings November 2026 paid for, each as tall as its payment.</figcaption></figure>
+      <figure class="sv-way"><canvas data-way="night" role="img" aria-label="The Night Map: only the lit windows, every named payout as a point of light seen from above."></canvas><figcaption><b>The Night Map</b> The town from above after dark, showing only lit windows: the DAO's delivery as a constellation.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ═══ DAVARA'S VISION -->
+  <section class="sv-sec sv-davara" id="davara" aria-labelledby="davTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">Davara's divergent moves</p>
+      <h2 class="dd-h2" id="davTitle">A town you could walk into, started by an app</h2>
+      <p class="dd-lead">Every town in history started the same way: a few people decided to stay near each other. Dash.Town can start that way too, and the app is only the first street. This section is mine, Davara's: a proposal for August and the town, not a promise.</p>
+    </div>
+    <ol class="sv-path">
+      <li><span class="sv-rung">M6</span><div><h3>The pocket town</h3><p>The app opens on one screen: your place, your neighbours, the next Raising Day. Your .dash name is your door. No feed, nothing to scroll forever.</p></div></li>
+      <li><span class="sv-rung">M7</span><div><h3>The lantern</h3><p>When a builder you settled near posts what they delivered, a window lights in your town. That is the only thing the app ever tells you, and only if you ask it to.</p></div></li>
+      <li><span class="sv-rung">M10</span><div><h3>The market street</h3><p>Shops that take Dash can put themselves on the street, in their own words. Pay a neighbour in Dash and their shop lights up. The DAO's money and the town's money meet on one street.</p></div></li>
+      <li><span class="sv-rung">M4</span><div><h3>Superblock suppers</h3><p>Once a month, on Raising Day, builders in the same city who have both said yes get one quiet invitation: a table, a time. The digital town becomes a dinner. Only the city is shared, never a location.</p></div></li>
+      <li><span class="sv-rung">M3</span><div><h3>The first real Townhall</h3><p>When enough of a city's builders are already eating together, that town has earned a room: a shared studio, proposed to the DAO by the people who will use it, standing as its own building in the rings.</p></div></li>
+      <li><span class="sv-rung">M5</span><div><h3>A town with no landlord</h3><p>Every place is a document its builder owns on Dash Platform. If the app disappears, the town still stands, because the town is the people and the chain, not our server.</p></div></li>
+    </ol>
+    <div class="sv-bet">
+      <p class="sv-bet-line">Governance tools try to make voting easier. I'd make trust easier, and let better voting follow.</p>
+      <div class="sv-bet-grid">
+        <div><p class="sv-mono">The bet</p><p>People who have shared a table bring better proposals together.</p></div>
+        <div><p class="sv-mono">How it could be wrong</p><p>If two superblock suppers pass in one city and no joint proposal forms, the bet is wrong, and the town stays a map. A true map is still a gift.</p></div>
+        <div><p class="sv-mono">What I'd refuse</p><p>Streaks, leaderboards, location tracking, and any invitation one side didn't say yes to.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ THE RULES and THE HONEST EDGES -->
+  <section class="sv-sec sv-rules" id="rules" aria-labelledby="rulesTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">The town's rules</p>
+      <h2 class="dd-h2" id="rulesTitle">Eight rules the town keeps</h2>
+    </div>
+    <ol class="sv-rule-list">
+      <li>Every building stands on a fact: the chain, or its builder's own words, marked as theirs.</li>
+      <li>Light comes from delivery. Holding more DASH never makes a building bigger.</li>
+      <li>Every proposal shows how many votes it has drawn, so silence can be seen.</li>
+      <li>Keys stay in your wallet. The town reads public data, never asks anyone to type or paste a key, command or transaction, and hands out no commands.</li>
+      <li>Proposals from the people who build Dash.Town, ours included, are shown exactly like anyone else's.</li>
+      <li>Nothing is called open before it is.</li>
+      <li>The town recommends no proposal and predicts no result. It shows the count as it stands.</li>
+      <li>When the town is wrong, it says so on the page where the mistake stood.</li>
+    </ol>
+    <p class="sv-fine sv-honest-note">One honest gap: the live Townhall still has a “Copy commands” button, which rule 4 rules out. Whether to remove it is open question 5, below.</p>
+
+    <div class="sv-edges">
+      <div class="sv-edge-col">
+        <h3 class="dd-h3">What could go wrong</h3>
+        <dl class="sv-risks">
+          <div><dt>Success to the successful</dt><dd>Lit buildings draw votes, and a newcomer has no light yet. Every building site stands in the Townhall from its first day with the same line on the meter as any other, and a newcomer's first delivery note lights a window just as a veteran's does.</dd></div>
+          <div><dt>Light for its own sake</dt><dd>If notes light windows, some notes will be written for the light. A note shows as its builder's words with whatever it links to; owners judge it, and the town ranks no one.</dd></div>
+          <div><dt>Fake neighbours</dt><dd>One person can make several names to look like a town. A neighbour needs a yes from both sides, and a town's size never touches the count, since only masternodes vote.</dd></div>
+          <div><dt>Copycat pages</dt><dd>A clone of the town could ask for a key or swap in an address. The town never asks for either, so a page that does is easy to spot.</dd></div>
+          <div><dt>Exposure</dt><dd>A place could tie a masternode or a payout address to a person. Nothing is tied to a name unless that person ties it, and node counts typed on the page stay in the visitor's browser.</dd></div>
+        </dl>
+      </div>
+      <div class="sv-edge-col">
+        <h3 class="dd-h3">What we leave out</h3>
+        <ul class="sv-out">
+          <li>a ranking of holders, or any map of wealth</li>
+          <li>points, streaks, badges and leaderboards</li>
+          <li>custody of anyone's DASH, keys or identity</li>
+          <li>a token of its own, or plots sold as NFTs</li>
+          <li>staged activity, or a demo dressed as live</li>
+          <li>advertising for any team, ours included</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW WE'LL KNOW -->
+  <section class="sv-sec" id="know" aria-labelledby="knowTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">How we'll know it works</p>
+      <h2 class="dd-h2" id="knowTitle">Six numbers, each starting from where we are</h2>
+      <p class="dd-lead">The aims are suggestions for August to set.</p>
+    </div>
+    <div class="sv-measures">
+      <div class="sv-m"><p class="sv-m-what">Proposal owners who share their own Dash.Town page</p><p class="sv-m-nums"><span>0</span><i>→</i><b>5</b></p><p class="sv-mono">in the January round</p></div>
+      <div class="sv-m"><p class="sv-m-what">Passing proposals that lose a payment to a closed window</p><p class="sv-m-nums"><span>1</span><i>→</i><b>0</b></p><p class="sv-mono">one known, December 2026</p></div>
+      <div class="sv-m"><p class="sv-m-what">Votes drawn by the median proposal</p><p class="sv-m-nums"><span>326</span><i>of</i><b>3,180</b></p><p class="sv-mono">reported every round, no claim about cause</p></div>
+      <div class="sv-m"><p class="sv-m-what">Payouts standing in the town at their block</p><p class="sv-m-nums"><span>0</span><i>→</i><b>2,138</b></p><p class="sv-mono">named, or marked unnamed</p></div>
+      <div class="sv-m"><p class="sv-m-what">Builders outside our team with a place in the town</p><p class="sv-m-nums"><span>0</span><i>→</i><b>25</b></p><p class="sv-mono">by March 31, 2027</p></div>
+      <div class="sv-m"><p class="sv-m-what">Towns formed by people outside our team</p><p class="sv-m-nums"><span>0</span><i>→</i><b>1</b></p><p class="sv-mono">and its first joint proposal</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ OPEN QUESTIONS -->
+  <section class="sv-sec" id="open" aria-labelledby="openTitle">
+    <div class="sv-head">
+      <p class="dd-kicker">Open questions</p>
+      <h2 class="dd-h2" id="openTitle">Six forks, held open</h2>
+    </div>
+    <ol class="sv-open">
+      <li><b>The first visitor.</b> Who is the first person outside our team you picture walking into Dash.Town, and what do they do there? The answer sets the order of everything under Next and Later.</li>
+      <li><b>Every name, an address.</b> A wildcard domain, so every .dash name opens at name.dash.town.</li>
+      <li><b>Whose name the town carries,</b> and whether it links to DashSupport.Team. The film's credit line reads “OUTLIER.SYSTEMS × MOTUS · FOR THE DASH DAO”.</li>
+      <li><b>Funding.</b> Whether and when to ask the DAO to fund the town. We suggest waiting for the January numbers.</li>
+      <li><b>The Copy commands button.</b> It hands out vote commands to paste into a wallet, which rule 4 rules out. We suggest removing it and pointing owners to the Dash Masternode Tool and the governance tab in Dash Core 23.0 and later.</li>
+      <li><b>The drawing.</b> The Tree Town, the Artists' Quarter, the Night Map, or a mix.</li>
+    </ol>
+  </section>
+
+  <!-- ═══ CLOSE: his line, alone -->
+  <section class="sv-close" aria-labelledby="closeTitle">
+    <!-- HIS: August's own line, kept exactly as he wrote it. -->
+    <h2 class="sv-close-line" id="closeTitle">Let's build a town!!</h2>
+    <div class="sv-close-act">
+      <a class="dd-btn dd-btn-primary" href="/#townhall">Open the Townhall</a>
+      <a class="dd-btn dd-btn-glass dd-blur" href="https://github.com/InitiumBuilders/DashTownVisions" rel="noopener">Read the code on GitHub</a>
+    </div>
+  </section>
+
+  <section class="sv-sec sv-sources" aria-labelledby="srcTitle">
+    <h2 class="sv-src-h" id="srcTitle">Sources</h2>
+    <ul>
+      <li><b>The live ballot:</b> www.dash.town/api/gov, which reads a Dash Core node through insight.dash.org, with titles from DashCentral. Read on 2026-12-16 at 19:49 UTC: 34 proposals; 2,115 masternodes and evonodes holding 3,180 votes; a passing lead of 318; a budget of 6,828.26 DASH; voting closes at block 2,590,434 (about December 17, 21:10 UTC) for superblock 2,592,096 (about December 20, 21:39 UTC). What would be paid assumes voting closed at that minute.</li>
+      <li><b>The payout history and the rings:</b> every treasury payout from the first budget payment on 2015-09-07 to superblock 2,575,480 on 2026-11-20, read from the chain through Insight and named from DashCentral's archive, measured on 2026-12-12. The data behind every ring on this page is at <a href="/data/rings.json">/data/rings.json</a>.</li>
+      <li><b>The rules of the ballot:</b> docs.dash.org, “Understanding Dash Governance”, and Dash Core's source (<code>src/governance/signing.cpp</code> for the payment window), as gathered in DashSupport.Team's knowledge base, sections 9 and 26.</li>
+      <li><b>The closed window:</b> DashCentral's record for dash-growth-marketing-budget, read on 2026-12-12, the three payouts the history shows for it (September 21, October 21 and November 20, 2026), and dashpay/dash pull request 8154, merged on 2026-11-17.</li>
+      <li><b>The meter in the front hall:</b> Donella Meadows, “Leverage Points: Places to Intervene in a System” (1999).</li>
+      <li><b>August's words:</b> his messages of December 8, 9 and 16, 2026, and his Dash.Town film.</li>
+    </ul>
+  </section>
+
+  <footer class="dd-foot">
+    <div class="dd-foot-top"><a class="dd-brand" href="/" aria-label="Dash.Town, home"><svg aria-hidden="true"><use href="#mark"/></svg>Dash.Town</a>
+      <p class="dd-foot-line">A town for Dash · the shared vision</p></div>
+    <div class="dd-foot-links"><a href="/#town">The town</a><a href="/#townhall">The Townhall</a><a href="#listen">Listen</a><a href="https://github.com/InitiumBuilders/DashTownVisions" rel="noopener">GitHub</a></div>
+    <div class="dd-foot-base"><span>An independent project for the Dash community, open source. It is not run by Dash Core Group. Read about Dash at <a href="https://www.dash.org" rel="noopener">dash.org</a>. Somewhere on this page, three sevens light every ring.</span></div>
+  </footer>
+</main>
+
+<script src="kit/dava-dark.js"></script>
+<script src="js/vision.js"></script>
+</body>
+</html>

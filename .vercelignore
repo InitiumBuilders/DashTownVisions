@@ -1,0 +1,15 @@
+tools
+shots
+shots.log
+deploy.log
+setup-inspect.txt
+README.md
+.git
+.gitignore
+msg-*.txt
+og.log
+walk.log
+smoke.log
+film/films.txt
+film/*.part.mp4
+dashtownvision.md

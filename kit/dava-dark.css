@@ -1,0 +1,464 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DAVA-DARK v4: Davara's design system
+   A navy night, glass that holds light, purple as the binding hue, and a
+   spectrum around it: ice and azure for light, magenta and coral for life,
+   pearl white for the highlights. Motion that means something.
+   Measured from the Serendipity references, pixel by pixel (2026-10-01).
+   The colour law: purple binds, blue is the space, pink and coral are the
+   life, ice and pearl are the light. One hue alone is a mistake.
+   Layers, back to front: sky (ground · nebula · motes · grain) → glass → ink.
+   v4: one typeface for the voice (Sora, variable, shipped in fonts/), the
+   platform's own reading face for the body, and a quieter, static headline.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@font-face{font-family:"Sora";src:url("fonts/sora-var-latin.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+:root{
+  /* ground: navy night (the dragon's sky is #03132e), never #000 */
+  --dd-night:#050b20; --dd-abyss:#081330; --dd-indigo:#111a3e; --dd-dusk:#1a1f3c;
+  --dd-slate:#363b5a; --dd-plum:#3b2347; --dd-mist:#5c3b62;
+  /* the binding hue: Davara's purples: #784fd0 → #9b52d7 → #c29efa → #e3aeff */
+  --dd-violet:#8b5cf6; --dd-ultra:#a855f7; --dd-orchid:#c084fc; --dd-lilac:#d8b4fe;
+  /* the light: ice horns #d8effc, keyword azure #a5c7ee, steel scales #5782b5, cobalt #7282ed */
+  --dd-ice:#d8effc; --dd-azure:#9cc3ef; --dd-steel:#5782b5; --dd-cobalt:#7282ed; --dd-periwinkle:#a0a7e5;
+  --dd-sky:#9cc3ef;
+  /* the life: speckle magenta #ba6ba1, pink #ee77ce, rose bokeh #8d5694, coral #d77269, amber #fdc972 */
+  --dd-magenta:#d65bb5; --dd-pink:#f18ac6; --dd-rose:#c66a8f; --dd-coral:#e8786a; --dd-peach:#f5a183; --dd-amber:#fdc26f;
+  /* the highlights: pearl white and silver glass */
+  --dd-pearl:#f8f1fb; --dd-silver:#c4cadc;
+  /* meaning accents: earned, never sprayed */
+  --dd-growth:#6ee7c8; --dd-warn:#fda4af; --dd-gold:#fcd9a5;
+  /* ink: bright always; hierarchy is size and weight, never dimness */
+  --dd-ink:#f7f5ff; --dd-ink-2:#dcdaf6; --dd-ink-3:#c4c4e6;
+  /* glass */
+  --dd-edge:rgba(196,206,255,.15); --dd-edge-hi:rgba(216,226,255,.36);
+  --dd-sheen:inset 0 1px 0 rgba(255,255,255,.09);
+  --dd-blur:blur(22px) saturate(165%);
+  /* glow: diffuse aura, never a tight highlight */
+  --dd-glow-sm:0 0 18px -4px rgba(168,85,247,.6);
+  --dd-glow:0 0 30px -6px rgba(168,85,247,.62),0 0 70px -20px rgba(124,58,237,.6);
+  --dd-glow-lg:0 0 50px -8px rgba(168,85,247,.58),0 0 130px -30px rgba(192,132,252,.55);
+  --dd-glow-ice:0 0 26px -6px rgba(170,214,252,.7),0 0 60px -20px rgba(114,130,237,.6);
+  --dd-glow-pink:0 0 26px -6px rgba(241,138,198,.7),0 0 60px -20px rgba(214,91,181,.55);
+  --dd-glow-warm:0 0 26px -6px rgba(253,194,111,.6),0 0 60px -20px rgba(232,120,106,.5);
+  --dd-shadow:0 28px 70px -32px rgba(0,0,0,.8),0 10px 26px -14px rgba(6,3,20,.7);
+  /* gradients */
+  --dd-grad-text:linear-gradient(118deg,#f4eeff 0%,#dccbff 30%,#bb9bfa 62%,#9a84f3 100%);
+  --dd-grad-shimmer:linear-gradient(100deg,#7282ed 0%,#9a5cf3 22%,#b77bfb 40%,#e9b8f0 50%,#d8effc 54%,#c98cfd 64%,#9a5cf3 84%,#7282ed 100%);
+  --dd-grad-warm:linear-gradient(100deg,#f18ac6 0%,#e8786a 45%,#fdc26f 100%);
+  --dd-grad-ice:linear-gradient(100deg,#d8effc 0%,#9cc3ef 45%,#7282ed 100%);
+  --dd-grad-cta:linear-gradient(135deg,#a77af8 0%,#8a63f4 52%,#745cee 100%);
+  --dd-grad-line:linear-gradient(90deg,transparent,rgba(216,226,255,.5),rgba(241,138,198,.4),transparent);
+  --dd-grad-rim:linear-gradient(160deg,rgba(226,238,255,.42),rgba(156,195,239,.14) 26%,transparent 52%,rgba(241,138,198,.18) 82%,rgba(168,85,247,.24));
+  /* shape: squircle law: buttons 16, rows 18, cards 22, panels 28 */
+  --dd-r-chip:14px; --dd-r-btn:16px; --dd-r-row:18px; --dd-r-card:22px; --dd-r-panel:28px; --dd-r-frame:36px;
+  /* type */
+  --dd-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,"Inter",sans-serif;
+  --dd-voice:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* motion: expo-out for arrivals, springs for touch */
+  --dd-ease:cubic-bezier(.16,1,.3,1); --dd-ease-io:cubic-bezier(.65,0,.35,1); --dd-spring:cubic-bezier(.34,1.42,.64,1);
+  --dd-gutter:clamp(16px,4vw,40px);
+  color-scheme:dark;
+}
+
+/* ── base ─────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:rgba(192,132,252,.34) transparent}
+body{margin:0;min-height:100vh;background:var(--dd-night);color:var(--dd-ink);
+  font:400 16px/1.65 var(--dd-font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+img,svg,canvas{display:block;max-width:100%}
+a{color:var(--dd-lilac);text-decoration:none}
+::selection{background:rgba(168,85,247,.45);color:#fff}
+.dd-main{position:relative;z-index:1}
+
+/* ── the sky: ground, nebula, motes, grain ───────────────────────────── */
+/* the sky is as tall as the largest viewport, so a phone's address bar never resizes it or the field inside it */
+.dd-sky{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(1100px 680px at 82% -12%,rgba(122,74,186,.44),transparent 62%),
+    radial-gradient(900px 640px at 6% -4%,rgba(40,62,128,.52),transparent 64%),
+    radial-gradient(800px 520px at 30% 62%,rgba(141,86,148,.14),transparent 66%),
+    radial-gradient(700px 460px at 96% 88%,rgba(232,120,106,.1),transparent 66%),
+    radial-gradient(1200px 820px at 50% 118%,rgba(18,40,88,.95),transparent 62%),
+    linear-gradient(180deg,#0b0b24 0%,#060b21 46%,#03132d 100%)}
+.dd-nebula{position:absolute;border-radius:50%;filter:blur(64px);mix-blend-mode:screen;opacity:.6;will-change:transform;
+  animation:dd-drift 52s var(--dd-ease-io) infinite alternate}
+.dd-nebula.n1{width:54vmax;height:40vmax;left:46%;top:-16%;background:radial-gradient(closest-side,rgba(168,85,247,.55),transparent)}
+.dd-nebula.n2{width:46vmax;height:36vmax;left:-14%;top:28%;background:radial-gradient(closest-side,rgba(214,91,181,.24),transparent);animation-duration:64s;animation-delay:-22s}
+.dd-nebula.n3{width:42vmax;height:30vmax;left:34%;top:68%;background:radial-gradient(closest-side,rgba(87,130,181,.36),transparent);animation-duration:58s;animation-delay:-37s}
+.dd-nebula.n4{width:30vmax;height:22vmax;left:70%;top:44%;background:radial-gradient(closest-side,rgba(232,120,106,.16),transparent);animation-duration:70s;animation-delay:-12s}
+@keyframes dd-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vmax,3vmax,0) scale(1.08)}100%{transform:translate3d(-3vmax,1vmax,0) scale(.95)}}
+.dd-motes{position:absolute;inset:0;width:100%;height:100%}
+.dd-grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ── the frame: an artifact presented as a lit window (optional) ────── */
+.dd-frame{position:relative;margin:clamp(12px,3vw,40px) auto;max-width:1440px;border-radius:var(--dd-r-frame);
+  overflow:hidden;isolation:isolate;border:1px solid rgba(206,186,255,.12);
+  box-shadow:0 60px 140px -60px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* ── type ─────────────────────────────────────────────────────────────── */
+.dd-display{margin:0;font-family:var(--dd-voice);font-weight:580;font-size:clamp(38px,4.3vw,62px);line-height:1.07;letter-spacing:-.036em;
+  background:var(--dd-grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(168,85,247,.2));text-wrap:balance;
+  padding-bottom:.12em;margin-bottom:-.12em}
+/* the old moving sheen, kept for one deliberate moment and never for a whole headline */
+.dd-shimmer{background:var(--dd-grad-shimmer);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:dd-sheen 12s var(--dd-ease-io) infinite}
+@keyframes dd-sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.dd-h2{margin:0;font-family:var(--dd-voice);font-weight:580;font-size:clamp(26px,2.9vw,40px);line-height:1.12;letter-spacing:-.032em;color:var(--dd-ink);text-wrap:balance}
+.dd-h3{margin:0;font-family:var(--dd-voice);font-weight:580;font-size:clamp(18px,1.45vw,21px);line-height:1.3;letter-spacing:-.018em;color:var(--dd-ink);text-wrap:balance}
+p,li{text-wrap:pretty}
+.dd-lead{margin:0;font-size:clamp(16px,1.25vw,18px);line-height:1.7;color:var(--dd-ink-2);max-width:58ch}
+.dd-small{font-size:13.5px;color:var(--dd-ink-3)}
+.dd-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--dd-voice);font-weight:500;font-size:13px;letter-spacing:.01em;color:var(--dd-orchid)}
+.dd-grad{background:var(--dd-grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dd-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ── chip ─────────────────────────────────────────────────────────────── */
+.dd-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:var(--dd-r-chip);
+  background:rgba(18,22,52,.42);border:1px solid rgba(255,255,255,.1);color:var(--dd-ink-2);font:480 12.5px/1 var(--dd-voice);letter-spacing:.005em;
+  box-shadow:var(--dd-sheen);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),background-color .25s,box-shadow .25s,color .25s}
+.dd-chip svg{width:15px;height:15px;color:var(--dd-orchid)}
+.dd-chip .dd-dot{width:7px;height:7px;border-radius:50%;background:var(--dd-pink);box-shadow:0 0 10px var(--dd-magenta)}
+.dd-chip .dd-dot.ice{background:var(--dd-ice);box-shadow:0 0 10px var(--dd-azure)}
+.dd-chip .dd-dot.warm{background:var(--dd-amber);box-shadow:0 0 10px var(--dd-coral)}
+
+/* ── buttons: primary glows, glass holds, outline invites ─────────────── */
+.dd-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 21px;
+  border-radius:var(--dd-r-btn);border:0;font:500 14.5px/1 var(--dd-voice);letter-spacing:-.005em;color:#fff;cursor:pointer;
+  text-decoration:none;isolation:isolate;overflow:hidden;white-space:nowrap;
+  transition:transform .45s var(--dd-spring),box-shadow .45s var(--dd-ease),background-color .3s,border-color .3s}
+.dd-btn svg{width:17px;height:17px;flex:none}
+.dd-btn:focus-visible{outline:2px solid var(--dd-lilac);outline-offset:3px}
+.dd-btn:active{transform:translateY(0) scale(.975)}
+.dd-btn-primary{background:var(--dd-grad-cta);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(40,10,90,.35),0 10px 28px -10px rgba(140,100,255,.6)}
+.dd-btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.32) 48%,transparent 64%) 130% 0/260% 100% no-repeat;
+  transition:background-position 1s var(--dd-ease)}
+.dd-btn-primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(40,10,90,.35),0 14px 34px -10px rgba(150,110,255,.75),0 0 44px -14px rgba(192,132,252,.5)}
+.dd-btn-primary:hover::after{background-position:-40% 0}
+.dd-btn-glass{color:var(--dd-ink);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.dd-btn-glass:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
+.dd-btn-outline{background:rgba(139,92,246,.12);border:1px solid rgba(196,150,255,.5);box-shadow:0 0 22px -8px rgba(168,85,247,.5)}
+.dd-btn-outline:hover{background:rgba(139,92,246,.2);border-color:rgba(214,178,255,.7);box-shadow:0 0 28px -8px rgba(168,85,247,.65)}
+.dd-btn-sm{min-height:44px;padding:0 16px;font-size:14px}
+/* a text link with an arrow: the quiet way to say "go on" inside a card */
+.dd-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 14.5px/1 var(--dd-voice);color:var(--dd-lilac);letter-spacing:-.005em;transition:gap .4s var(--dd-ease),color .3s,transform .2s cubic-bezier(.22,1,.36,1)}
+.dd-link svg{width:16px;height:16px}
+.dd-link:hover{gap:12px;color:var(--dd-ink)}
+.dd-btn-pink{background:linear-gradient(135deg,#f6a0d2 0%,#ee77ce 46%,#c95ab8 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(90,20,70,.35),0 12px 30px -12px rgba(214,91,181,.95),var(--dd-glow-pink)}
+.dd-btn-cobalt{background:linear-gradient(135deg,#9aa2f7 0%,#7282ed 50%,#5662d8 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(20,24,90,.4),0 12px 30px -12px rgba(114,130,237,.95),var(--dd-glow-ice)}
+.dd-btn-pearl{color:#2a2350;background:linear-gradient(180deg,#ffffff,#e9e6f6);border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 -1px 0 rgba(120,110,170,.25),0 12px 28px -14px rgba(160,167,229,.9),0 0 30px -10px rgba(216,239,252,.6)}
+
+/* ── glass: one layer, a lit rim, a pointer light ─────────────────────── */
+.dd-glass{position:relative;border-radius:var(--dd-r-panel);
+  background:linear-gradient(180deg,rgba(58,48,98,.46),rgba(26,22,58,.5));border:1px solid rgba(255,255,255,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px -30px rgba(5,4,20,.8)}
+.dd-glass::before,.dd-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--dd-grad-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.dd-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(190,214,255,.12),rgba(241,138,198,.05) 40%,transparent 64%)}
+.dd-glass:hover::after{opacity:1}
+
+/* ── backdrop blur: off in the flow ───────────────────────────────────
+   In-flow glass carries no backdrop-filter. A blurred panel is blurred again on
+   every scrolled frame, and one measured page carried 49 of them. The glass
+   reads as glass through its tint and its lit rim. .dd-blur keeps the frost on a
+   fixed layer such as the legend, and on the one panel per view that sits over
+   sharp light: the hero subject's lines, or streaks. */
+.dd-blur{-webkit-backdrop-filter:var(--dd-blur);backdrop-filter:var(--dd-blur)}
+.dd-glass.dd-blur{-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+.dd-btn-glass.dd-blur{-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.dd-glass-deep{background:linear-gradient(180deg,rgba(24,28,62,.76),rgba(10,12,34,.84))}
+/* pearl glass: the light Serendipity's silver panes, for one bright moment on a dark page */
+.dd-glass-pearl{color:#251f48;background:linear-gradient(180deg,rgba(236,234,248,.86),rgba(200,204,226,.8));border-color:rgba(255,255,255,.7)}
+.dd-glass-pearl .dd-h3,.dd-glass-pearl .dd-h2{color:#251f48}
+/* the notch keeps the dragon page's cut corner, with its edges rounded: nothing sharp */
+.dd-notch{clip-path:path('M58 0H9999V9999H0V58Q0 46 8 38L38 8Q46 0 58 0Z')}
+
+/* ── glass that holds light (2026-10-02): a rim lit by a source, a bloom behind, streaks passing ──
+   From the reference August shared: a panel whose edge is lit, a glow that bleeds into the dark,
+   ribbons of light crossing behind it, a few out-of-focus lights. Ours differs in one law: the
+   light has a source. The rim is brightest where the light is (the pointer, or the top of the
+   panel at rest) and fades around the edge; it never spins. --hue, --hue2, --hue3 give a panel
+   its own light (r,g,b). */
+.dd-glass-lit{--hue:168,85,247;--hue2:241,138,198;--hue3:156,195,239;border-color:rgba(255,255,255,.11);
+  background:linear-gradient(180deg,rgba(62,50,106,.5),rgba(22,18,54,.56));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 0 48px -28px rgba(var(--hue),.4),0 0 0 1px rgba(var(--hue),.1),
+    0 0 44px -10px rgba(var(--hue),.42),0 0 120px -34px rgba(var(--hue2),.36),0 36px 90px -40px rgba(5,4,20,.9)}
+.dd-glass-lit::before{padding:1.5px;
+  background:radial-gradient(72% 64% at var(--mx,50%) var(--my,0%),rgba(255,255,255,.92),rgba(var(--hue3),.6) 22%,rgba(var(--hue),.4) 46%,rgba(var(--hue2),.3) 70%,rgba(var(--hue),.16) 100%)}
+.dd-glass-lit::after{background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(var(--hue3),.14),rgba(var(--hue2),.06) 38%,transparent 64%)}
+.dd-glass-lit.ice{--hue:114,130,237;--hue2:156,195,239;--hue3:216,239,252}
+.dd-glass-lit.pink{--hue:214,91,181;--hue2:241,138,198;--hue3:255,214,236}
+.dd-glass-lit.warm{--hue:232,120,106;--hue2:253,194,111;--hue3:255,241,214}
+.dd-glass-lit.gold{--hue:253,194,111;--hue2:252,217,165;--hue3:255,248,230}
+/* a tile inside glass: a tint, never a second blur (glass on glass is mud) */
+.dd-tile{position:relative;padding:16px 18px;border-radius:var(--dd-r-row);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.dd-tile-val{display:block;font-family:var(--dd-voice);font-weight:580;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1.05;color:var(--dd-ink);font-variant-numeric:tabular-nums}
+.dd-tile-val.ice{color:var(--dd-ice)}.dd-tile-val.pink{color:var(--dd-pink)}.dd-tile-val.warm{color:var(--dd-amber)}.dd-tile-val.lilac{color:var(--dd-lilac)}
+.dd-tile-label{display:block;margin-top:5px;font-size:13px;line-height:1.4;color:var(--dd-ink-2)}
+/* a button whose edge is light: dark glass inside a lit rim, the way the reference's call to action reads */
+.dd-btn-lit{color:var(--dd-ink);background:rgba(16,14,44,.56);border:1px solid transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 26px -6px rgba(192,132,252,.6),0 0 46px -14px rgba(156,195,239,.55),0 12px 28px -14px rgba(5,4,20,.9)}
+.dd-btn-lit::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(100deg,#9cc3ef,#c084fc 48%,#f18ac6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.dd-btn-lit::after{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:rgba(16,14,44,.9)}
+.dd-btn-lit:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 34px -6px rgba(192,132,252,.8),0 0 60px -14px rgba(156,195,239,.7),0 14px 30px -14px rgba(5,4,20,.9)}
+/* streaks: ribbons of light that pass behind a panel (M6: a signal crossing). Drawn by DavaDark.streaks(); the SVG scales to its box.
+   Plain strokes only: a blurred, screen-blended copy behind a large panel cost a third of the frame budget (measured 38 fps → 60) */
+div.dd-streaks,.dd-streaks{position:absolute;inset:-12% -8%;z-index:0;pointer-events:none;overflow:visible;opacity:.7;contain:strict}
+.dd-streaks svg{width:100%;height:100%;overflow:visible}
+.dd-streaks path{fill:none;stroke-linecap:round}
+.dd-streaks .s{stroke-dasharray:160 1400;animation:dd-streak var(--d,14s) cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--o,0s)}
+@keyframes dd-streak{0%{stroke-dashoffset:1560;opacity:0}8%{opacity:1}60%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+.dd-off .dd-streaks .s{animation-play-state:paused}
+/* the bloom: the one celebration, for a witnessed arrival only (M7, one firing becomes many) */
+@keyframes dd-bloom{0%{transform:scale(.2);opacity:0}18%{opacity:.95}100%{transform:scale(2.6);opacity:0}}
+.dd-bloom{position:absolute;left:50%;top:50%;width:min(60vmin,420px);aspect-ratio:1;margin:-30vmin 0 0 -30vmin;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,248,230,.9),rgba(253,194,111,.55) 28%,rgba(241,138,198,.28) 52%,rgba(168,85,247,.16) 70%,transparent)}
+.dd-bloom.go{animation:dd-bloom 2.6s cubic-bezier(.16,1,.3,1) forwards}
+@media (max-width:560px){.dd-bloom{width:80vmin;margin:-40vmin 0 0 -40vmin}}
+@media (prefers-reduced-motion:reduce){.dd-streaks .s{animation:none;stroke-dasharray:none;opacity:.5}.dd-bloom.go{animation:none;opacity:.5;transform:scale(1.6)}}
+
+/* ── rows, orbs, timeline (the Updates panel grammar) ─────────────────── */
+.dd-row{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--dd-r-row);overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,rgba(52,40,82,.42),rgba(30,24,56,.36));border:1px solid rgba(255,255,255,.055);
+  transition:transform .5s var(--dd-ease),border-color .35s,background .35s}
+.dd-row:hover{border-color:var(--dd-edge-hi);background:linear-gradient(180deg,rgba(54,56,110,.66),rgba(28,28,64,.6))}
+.dd-row-title{margin:0;font-family:var(--dd-voice);font-weight:520;font-size:15.5px;line-height:1.3;letter-spacing:-.012em;color:var(--dd-ink)}
+.dd-row.on .dd-row-title,.dd-row[aria-current] .dd-row-title,.dd-row[aria-pressed=true] .dd-row-title,.dd-row[aria-selected=true] .dd-row-title{color:var(--dd-lilac)}
+.dd-row-meta{margin:3px 0 0;font-size:13px;color:var(--dd-ink-3)}
+.dd-key{color:var(--dd-azure);font-weight:600}
+.dd-key.pink{color:var(--dd-pink)} .dd-key.warm{color:var(--dd-amber)}
+.dd-orb{flex:none;position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--dd-lilac);
+  background:radial-gradient(circle at 50% 28%,rgba(104,84,180,.3),rgba(18,18,50,.86) 74%);border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.dd-orb svg{width:19px;height:19px}
+.dd-orb.lit{color:#fff;background:var(--dd-grad-cta);border-color:rgba(240,210,255,.5);box-shadow:0 0 0 4px rgba(168,85,247,.1),0 0 22px -6px rgba(168,85,247,.55)}
+.dd-orb.ice{color:var(--dd-azure)} .dd-orb.pink{color:var(--dd-pink)} .dd-orb.warm{color:var(--dd-amber)}
+.dd-timeline{position:relative;display:grid;gap:12px}
+.dd-timeline::before{content:"";position:absolute;left:38px;top:24px;bottom:24px;width:1px;
+  background-image:radial-gradient(circle,rgba(210,196,255,.42) .6px,transparent 1px);background-size:1px 5px}
+
+/* ── hex badge: glass, not a gem ──────────────────────────────────────
+   A thin tint, one hairline lit from above, a pearl icon. The
+   hue lives only in the air around it. Corners rounded: nothing sharp. */
+.dd-hex{--hx:196,150,255;position:relative;display:inline-grid;flex:none;width:44px;height:50px;isolation:isolate}
+.dd-hex::after{content:"";position:absolute;inset:-12px;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(var(--hx),.2),rgba(var(--hx),.06) 58%,transparent)}
+.dd-hex>i,.dd-hex::before{grid-area:1/1;width:100%;height:100%}
+.dd-hex>i{display:grid;place-items:center;color:#f4eefc;clip-path:path('M16.35 3.21Q22.00 0.00 27.65 3.21L38.35 9.29Q44.00 12.50 44.00 19.00L44.00 31.00Q44.00 37.50 38.35 40.71L27.65 46.79Q22.00 50.00 16.35 46.79L5.65 40.71Q0.00 37.50 0.00 31.00L0.00 19.00Q0.00 12.50 5.65 9.29Z');
+  background:linear-gradient(180deg,rgba(var(--hx),.17),rgba(var(--hx),.06)),rgba(26,20,58,.42)}
+.dd-hex::before{content:"";z-index:1;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='white' stop-opacity='.34'/><stop offset='1' stop-color='white' stop-opacity='.05'/></linearGradient><path d='M16.59 3.52Q22.00 0.50 27.41 3.52L38.09 9.48Q43.50 12.50 43.50 18.70L43.50 31.30Q43.50 37.50 38.09 40.52L27.41 46.48Q22.00 49.50 16.59 46.48L5.91 40.52Q0.50 37.50 0.50 31.30L0.50 18.70Q0.50 12.50 5.91 9.48Z' fill='none' stroke='url(%23g)' stroke-width='1'/></svg>") center/100% 100% no-repeat}
+.dd-hex svg{width:19px;height:19px;stroke-width:1.5}
+.dd-hex.ice{--hx:178,214,248}
+.dd-hex.pink{--hx:241,150,206}
+.dd-hex.warm{--hx:253,200,130}
+
+/* ── cards ────────────────────────────────────────────────────────────── */
+.dd-card{position:relative;display:flex;flex-direction:column;border-radius:var(--dd-r-card);isolation:isolate;
+  background:linear-gradient(180deg,rgba(62,50,98,.52) 0%,rgba(36,38,78,.7) 46%,rgba(20,24,54,.82) 100%);border:1px solid rgba(255,255,255,.07);
+  box-shadow:var(--dd-sheen),var(--dd-shadow);transition:transform .7s var(--dd-ease),box-shadow .7s var(--dd-ease),border-color .4s}
+.dd-card:hover{border-color:rgba(255,255,255,.14);box-shadow:var(--dd-sheen),var(--dd-shadow),0 0 60px -24px rgba(168,85,247,.55)}
+.dd-card-media{position:relative;aspect-ratio:16/9;border-radius:var(--dd-r-card) var(--dd-r-card) 0 0;overflow:hidden;background:#060c22}
+.dd-card-media>canvas,.dd-card-media>svg{width:100%;height:100%}
+/* a vignette in light lies over the drawn art, which stays as the fallback */
+.dd-card-media>canvas[data-vig]{position:absolute;inset:0}
+.dd-card-media.lit{background:radial-gradient(120% 95% at 50% 38%,rgba(64,44,112,.55),#0b1132 62%,#060a20)}
+.dd-card-media.lit>svg{visibility:hidden}
+.dd-card-media{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.dd-card{container-type:inline-size}
+.dd-card>.dd-hex{position:absolute;right:20px;top:calc(56.25cqw - 38px);z-index:2}
+.dd-card-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;flex:1;padding:6px 24px 24px;margin-top:-34px}
+.dd-card-body>.dd-h3{padding-right:62px}
+.dd-divider{display:block;height:1px;border:0;margin:6px 0;opacity:1;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.08) 60%,transparent 82%)}
+.dd-card-sub{margin:0;font-family:var(--dd-voice);font-weight:540;font-size:15.5px;letter-spacing:-.012em;color:var(--dd-ink)}
+.dd-card-text{margin:0;font-size:15px;line-height:1.65;color:var(--dd-ink-2)}
+.dd-card-body>.dd-link:last-child{margin-top:auto;align-self:flex-start}
+
+/* ── stat tile ────────────────────────────────────────────────────────── */
+.dd-stat{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:var(--dd-r-card)}
+.dd-stat-val{font-family:var(--dd-voice);font-weight:560;font-size:clamp(28px,2.8vw,36px);letter-spacing:-.035em;line-height:1;color:var(--dd-ink);font-variant-numeric:tabular-nums}
+.dd-stat-label{font-size:14px;color:var(--dd-ink-2)}
+.dd-strip{display:grid;grid-template-columns:repeat(var(--n,4),1fr);border-radius:var(--dd-r-card);overflow:hidden;
+  background:linear-gradient(180deg,rgba(48,40,92,.34),rgba(22,20,54,.4));border:1px solid rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.dd-strip>.dd-stat{border-radius:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dd-strip>.dd-stat::before,.dd-strip>.dd-stat::after{display:none}
+.dd-strip>.dd-stat+.dd-stat{border-left:1px solid rgba(255,255,255,.08)}
+@media (max-width:640px){.dd-strip{grid-template-columns:1fr 1fr}
+  .dd-strip>.dd-stat:nth-child(odd){border-left:0}.dd-strip>.dd-stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}}
+.dd-trend{display:inline-flex;align-items:center;gap:4px;font:500 12.5px/1 var(--dd-voice);color:var(--dd-ice)}
+
+/* ── the Obsidian Mind: black glass, an iridescent rim, a sigil of loops ─
+   The rim's spectrum lives ONLY at the edge (fresnel), and it never spins. */
+.dd-obsidian{position:relative;width:var(--size,360px);aspect-ratio:1;border-radius:50%;isolation:isolate}
+.dd-obsidian .core{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 33% 26%,rgba(255,255,255,.24) 0,rgba(255,255,255,0) 17%),
+    radial-gradient(circle at 70% 78%,rgba(168,85,247,.32) 0,transparent 42%),
+    radial-gradient(circle at 24% 70%,rgba(241,138,198,.12) 0,transparent 36%),
+    radial-gradient(circle at 50% 54%,#171a3a 0%,#0a0c20 52%,#030612 76%);
+  box-shadow:inset -26px -32px 64px rgba(168,85,247,.34),inset 20px 24px 54px rgba(156,195,239,.2),
+    inset 0 0 0 1px rgba(255,255,255,.07),0 0 100px -12px rgba(168,85,247,.6),0 50px 90px -40px rgba(0,0,0,.95)}
+.dd-obsidian .rim{position:absolute;inset:-2px;border-radius:50%;opacity:1;filter:blur(1.4px) saturate(1.35);
+  background:conic-gradient(from 200deg,#7282ed,#c084fc 16%,#f18ac6 32%,#fdc26f 44%,#d8effc 56%,#9cc3ef 66%,#a855f7 82%,#7282ed);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4.5px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 4.5px),#000 calc(100% - 2px));
+  animation:dd-breathe 7s var(--dd-ease-io) infinite}
+.dd-obsidian .halo{position:absolute;inset:-18%;border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,rgba(168,85,247,.4),rgba(114,130,237,.14) 55%,transparent);filter:blur(18px);
+  animation:dd-breathe 7s var(--dd-ease-io) infinite}
+.dd-obsidian .sigil{position:absolute;inset:16%;width:68%;height:68%;overflow:visible}
+.dd-obsidian .spec{position:absolute;left:22%;top:12%;width:30%;height:18%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);filter:blur(4px);transform:rotate(-24deg)}
+.dd-bokeh{position:absolute;border-radius:50%;filter:blur(18px);opacity:.5;mix-blend-mode:screen;pointer-events:none;
+  background:radial-gradient(closest-side,var(--c,#c084fc),transparent);animation:dd-float 14s var(--dd-ease-io) infinite}
+.dd-river{position:absolute;left:0;right:0;top:50%;height:min(56vh,520px);transform:translateY(-50%);width:100%;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+
+/* ── the nav and the foot: one way around every page ──────────────────
+   On a phone the page links drop to their own row and scroll; they never hide. */
+.dd-nav{position:relative;z-index:6;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:22px 0}
+.dd-brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-right:auto;font:560 19px/1 var(--dd-voice);letter-spacing:-.035em;color:var(--dd-ink)}
+.dd-brand svg{width:34px;height:34px;flex:none}
+/* the mark: the real raster, never redrawn. A halo breathes behind it (M8), a sweep of light crosses it
+   once on arrival and on hover (M6), and it tilts a little toward the pointer. */
+.dd-mark{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;flex:none;isolation:isolate}
+.dd-mark img{position:relative;z-index:1;width:34px;height:34px;object-fit:contain;transform:perspective(220px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .6s var(--dd-ease);animation:dd-mark-float 7s var(--dd-ease-io) infinite}
+.dd-mark::before{content:"";position:absolute;inset:-9px;border-radius:50%;z-index:0;background:radial-gradient(closest-side,rgba(168,85,247,.42),rgba(216,239,252,.14) 55%,transparent);filter:blur(5px);animation:dd-breathe 6.5s var(--dd-ease-io) infinite}
+.dd-mark::after{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%) -140% 0/260% 100% no-repeat;animation:dd-mark-sweep 1.4s var(--dd-ease) .6s both}
+.dd-brand:hover .dd-mark::after{animation:dd-mark-sweep 1.1s var(--dd-ease) both}
+.dd-mark.lg{width:clamp(120px,16vw,180px);height:clamp(120px,16vw,180px)}.dd-mark.lg img{width:88%;height:88%}.dd-mark.lg::before{inset:-14%}
+@keyframes dd-mark-float{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes dd-mark-sweep{from{background-position:-140% 0}to{background-position:240% 0}}
+@media (prefers-reduced-motion:reduce){.dd-mark img,.dd-mark::before,.dd-mark::after{animation:none}}
+.dd-nav-links{display:flex;align-items:center;gap:4px}
+.dd-nav-links a,.dd-foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;font:460 14.5px/1 var(--dd-voice);
+  letter-spacing:-.005em;color:var(--dd-ink-2);white-space:nowrap;transition:color .3s,background-color .3s}
+.dd-nav-links a:hover,.dd-foot-links a:hover{color:var(--dd-ink)}
+.dd-nav-links a[aria-current=page]{color:var(--dd-ink);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+@media (max-width:760px){
+  .dd-nav{padding:14px 0 6px}
+  .dd-nav-links{order:3;flex:0 0 calc(100% + 24px);margin:0 -12px;padding:0 8px;overflow-x:auto;scrollbar-width:none;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+  .dd-nav-links::-webkit-scrollbar{display:none}
+  .dd-nav-links a{flex:none;padding:0 12px}
+}
+.dd-foot{position:relative;z-index:1;display:grid;gap:18px;margin-top:clamp(64px,8vw,110px);padding:32px 0 44px;border-top:1px solid rgba(255,255,255,.07)}
+.dd-foot-top{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.dd-foot-line{margin:0;font:500 15px/1.5 var(--dd-voice);letter-spacing:-.01em;color:var(--dd-ink-2)}
+.dd-foot-links{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 -14px}
+.dd-foot-links a{font-size:14px}
+.dd-foot-base{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--dd-ink-3)}
+
+/* ── touch: everything pressable answers the press ────────────────────
+   Press feedback is transform only. Hover lifts live only where there is a
+   pointer, so nothing stays lifted after a tap on a phone. */
+a.dd-chip:active,button.dd-chip:active{transform:scale(.96)}
+button.dd-chip{cursor:pointer}
+.dd-link:active{transform:translateY(1px)}
+a.dd-row:active{transform:scale(.99)}
+@media (hover:hover){
+  .dd-btn-primary:hover,.dd-btn-glass:hover,.dd-btn-outline:hover,.dd-btn-lit:hover{transform:translateY(-1px)}
+  .dd-btn-pink:hover,.dd-btn-cobalt:hover,.dd-btn-pearl:hover{transform:translateY(-2px)}
+  .dd-row:hover{transform:translateX(3px)}
+  a.dd-row:active{transform:translateX(2px) scale(.992)}
+  .dd-card:hover{transform:translateY(-4px)}
+}
+
+/* ── focus, reveal, breath ────────────────────────────────────────────── */
+:focus-visible{outline:2px solid var(--dd-lilac);outline-offset:3px}
+.dd-js .dd-reveal{opacity:0;transform:translateY(16px);
+  transition:opacity 1s var(--dd-ease),transform 1s var(--dd-ease);transition-delay:calc(var(--i,0) * 80ms)}
+.dd-js .dd-reveal.in{opacity:1;transform:none}
+.dd-breathe{animation:dd-breathe 6.5s var(--dd-ease-io) infinite}
+@keyframes dd-breathe{0%,100%{opacity:.62}50%{opacity:1}}
+.dd-float{animation:dd-float 9s var(--dd-ease-io) infinite}
+@keyframes dd-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.dd-off,.dd-off *{animation-play-state:paused!important}
+/* while the page scrolls the kit sets .dd-held on the root, once per scroll, and the small breathers hold too */
+.dd-held .dd-mark img,.dd-held .dd-mark::before,.dd-held .dd-breathe,.dd-held .dd-float,.dd-held .dd-shimmer,
+.dd-held .dd-obsidian .rim,.dd-held .dd-obsidian .halo,.dd-held .dd-streaks .s{animation-play-state:paused}
+.dd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+
+/* ── haze: the coloured air a subject stands in (the hero's plum, measured #2e1839) ── */
+.dd-haze{position:absolute;inset:-10% -6%;z-index:0;pointer-events:none;
+  background:radial-gradient(34% 40% at 58% 46%,rgba(120,60,140,.34),transparent 70%),
+    radial-gradient(26% 30% at 72% 30%,rgba(198,106,143,.24),transparent 70%),
+    radial-gradient(30% 34% at 42% 70%,rgba(70,30,90,.42),transparent 70%),
+    radial-gradient(22% 26% at 84% 64%,rgba(114,130,237,.2),transparent 70%),
+    radial-gradient(18% 20% at 52% 40%,rgba(216,239,252,.08),transparent 70%);
+  filter:blur(26px);animation:dd-haze 40s var(--dd-ease-io) infinite alternate}
+@keyframes dd-haze{to{transform:translate3d(-1.6%,1.2%,0) scale(1.05)}}
+/* bokeh discs: out-of-focus lights with a defined, slightly brighter rim, the way a lens draws them */
+.dd-bokeh.disc{filter:blur(1.6px);opacity:.55;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c,#c66a8f) 26%,transparent) 0 58%,color-mix(in srgb,var(--c,#c66a8f) 46%,transparent) 66%,transparent 71%)}
+
+/* ── the axon: a timeline is a myelinated line; its orbs are the nodes the spike lands on ── */
+.dd-axon-spike{position:absolute;left:0;top:0;z-index:3;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fff 0 18%,rgba(253,194,111,.92) 30%,rgba(253,194,111,.25) 52%,rgba(253,194,111,0) 70%);
+  box-shadow:0 0 22px rgba(253,194,111,.55);transition:opacity .3s}
+.dd-orb{transition:box-shadow .45s var(--dd-ease),border-color .45s}
+.dd-orb.spike{border-color:rgba(255,230,190,.7);box-shadow:0 0 0 4px rgba(253,194,111,.1),0 0 14px rgba(253,194,111,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* ── the legend: ? opens it; every motion is a rung ── */
+.dd-legend{position:fixed;z-index:60;right:clamp(12px,3vw,32px);bottom:clamp(12px,3vw,32px);width:min(440px,calc(100vw - 24px));
+  max-height:min(76vh,680px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(192,132,252,.4) transparent;padding:22px 20px 18px;opacity:0;transform:translateY(14px) scale(.98);
+  transition:opacity .32s var(--dd-ease),transform .5s var(--dd-ease);background:linear-gradient(180deg,rgba(54,46,92,.82),rgba(20,18,46,.9))}
+.dd-legend.in{opacity:1;transform:none}
+.dd-legend::-webkit-scrollbar{width:6px;height:0}.dd-legend::-webkit-scrollbar-track{background:transparent}
+.dd-legend::-webkit-scrollbar-thumb{background:rgba(192,132,252,.38);border-radius:3px}
+.dd-legend-list li>div{min-width:0}.dd-legend-meta{overflow-wrap:anywhere}
+@media (min-width:1100px){.dd-legend{top:96px;bottom:auto;max-height:calc(100vh - 128px)}}
+.dd-legend-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dd-legend-lead{margin:8px 0 14px;font-size:14px;line-height:1.6;color:var(--dd-ink-2)}
+.dd-legend-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dd-legend-list li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:var(--dd-r-row);
+  background:rgba(30,26,60,.5);border:1px solid rgba(196,206,255,.08);transition:border-color .3s,background .3s}
+.dd-legend-list li:hover{border-color:var(--dd-edge-hi);background:rgba(54,46,96,.6)}
+.dd-legend-rung{display:grid;place-items:center;height:30px;border-radius:10px;font:650 13px/1 var(--dd-font);color:#3a1408;
+  background:linear-gradient(160deg,#fff1d6,#fdc26f 55%,#e8786a);box-shadow:var(--dd-glow-warm)}
+.dd-legend-name{margin:0;font-family:var(--dd-voice);font-weight:560;font-size:15px;letter-spacing:-.01em;color:var(--dd-ink)}
+.dd-legend-meta{margin:3px 0 0;font-size:13px;line-height:1.55;color:var(--dd-ink-3)}
+.dd-rung-hl{outline:1.5px solid rgba(253,194,111,.8);outline-offset:6px;border-radius:14px;box-shadow:0 0 0 8px rgba(253,194,111,.08),var(--dd-glow-warm)!important}
+.dd-legend-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--dd-edge);
+  background:rgba(20,22,52,.5);color:var(--dd-ink-2);font:500 13.5px/1 var(--dd-font);cursor:pointer;transition:border-color .3s,color .3s,box-shadow .3s}
+.dd-legend-btn:hover{color:var(--dd-ink);border-color:var(--dd-edge-hi);box-shadow:var(--dd-glow-sm)}
+.dd-legend-btn kbd{font:600 12px/1 var(--dd-font);padding:4px 7px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid var(--dd-edge)}
+.dd-sigil{width:24px;height:24px;flex:none;overflow:visible}
+.dd-sigil .l{stroke-width:1.6;stroke-dasharray:72.3;stroke-dashoffset:0}
+.dd-sigil .l.a{stroke:#c4b0ff}.dd-sigil .l.b{stroke:#f3a9d8}
+.dd-sigil .n{fill:#f8f1fb;animation:dd-breathe 6.5s var(--dd-ease-io) infinite}
+.dd-legend-btn.trace .dd-sigil .l{animation:dd-trace 1.1s var(--dd-ease) both}.dd-legend-btn.trace .dd-sigil .l.b{animation-delay:.18s}
+@keyframes dd-trace{from{stroke-dashoffset:72.3}to{stroke-dashoffset:0}}
+
+/* ── page to page ─────────────────────────────────────────────────────
+   Same-site navigations crossfade (Chrome, Edge, Safari 18.2+; other browsers
+   simply load) and the nav holds still while the page under it changes. Keep
+   one .dd-nav per page: a name used twice cancels the transition. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .dd-nav{view-transition-name:dd-nav}
+  ::view-transition-old(root){animation:dd-vt-out .2s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:dd-vt-in .44s cubic-bezier(.22,1,.36,1) both}
+  ::view-transition-group(dd-nav){animation-duration:.32s}
+}
+@keyframes dd-vt-out{to{opacity:0}}
+@keyframes dd-vt-in{from{opacity:0;transform:translateY(8px)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .dd-js .dd-reveal{opacity:1;transform:none}
+  .dd-haze{animation:none}
+  .dd-legend{transition:none}
+}

@@ -1,0 +1,12 @@
+.vercel
+shots/
+shots.log
+deploy.log
+setup-inspect.txt
+node_modules/
+msg-*.txt
+og.log
+walk.log
+smoke.log
+film/*.mp4
+tools/local.env

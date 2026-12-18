@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   READ: the readability layer, loaded last on every page.
+   The rule: body text 19px or larger at weight 450 or more, labels 15px or
+   larger at 600, secondary text no dimmer than #d2cee9. The kit's 13px rows
+   and tiles were the part of the page that read as generic; this lifts them
+   without touching the kit itself.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{--rd-ink-2:#e2def8;--rd-ink-3:#d2cee9;--rd-mono:ui-monospace,"SF Mono","Cascadia Mono","Segoe UI Mono",Consolas,monospace}
+body{font-size:19px;font-weight:450}
+.dd-lead{font-size:clamp(19px,1.45vw,22px);line-height:1.62;color:var(--rd-ink-2);font-weight:450}
+.dd-kicker{font-family:var(--rd-mono);font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dd-lilac)}
+.dd-h3{font-size:clamp(20px,1.6vw,24px)}
+.dd-row-title{font-size:clamp(18px,1.3vw,20px);font-weight:560}
+.dd-row-meta{font-size:17px;line-height:1.6;color:var(--rd-ink-3);margin-top:6px}
+.dd-tile-label{font-size:15.5px;line-height:1.45;color:var(--rd-ink-2);font-weight:500}
+.dd-key{font-family:var(--rd-mono);font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.dd-nav-links a{font-size:15.5px;font-weight:500}
+.dd-foot-line{font-size:17px}
+.dd-foot-links a{font-size:15.5px}
+.dd-foot-base{font-size:15.5px;color:var(--rd-ink-3)}
+.dd-btn{font-size:16px;font-weight:600}
+/* the home page's own small print */
+.honest,.fine{font-size:16.5px;line-height:1.6;color:var(--rd-ink-3)}
+.note{font-size:17.5px;line-height:1.6}
+.fact dt{font-size:15px;color:var(--rd-ink-2)}
+.prop-meta,.prop-nums,.prop-why{font-size:15.5px;color:var(--rd-ink-2)}
+.prop-act .dd-link{font-size:15.5px}
+.tile-p{font-size:17.5px;line-height:1.6;color:var(--rd-ink-2)}
+.tile-h{font-size:19px}
+.chip-btn{font-size:15.5px}
+.label{font-size:15px;font-weight:600}
+/* fewer things glowing at once: rows and tiles keep their edge, lose the halo */
+.dd-row,.dd-tile{box-shadow:none}
+/* the new page in the nav */
+.dd-nav-links a.nav-vision{color:var(--dd-amber)}
